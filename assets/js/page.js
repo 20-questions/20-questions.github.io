@@ -1,0 +1,9 @@
+(function () {
+  /* question cards: draws from the list on the page */
+  var box = document.getElementById('draw');
+  if (box) { var l = [].map.call(document.querySelectorAll('.qlist li'), function (x) { return x.textContent; }), bag = [], p = box.querySelector('p'), n = 0; box.querySelector('button').addEventListener('click', function () { if (!bag.length) { bag = l.slice(); for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t; } } p.textContent = bag.pop(); n++; box.querySelector('small').textContent = 'Card ' + ((n - 1) % l.length + 1) + ' of ' + l.length; this.textContent = 'Next card'; box.className = 'draw c' + n % 4; if (p.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) box.animate([{ transform: 'rotateY(70deg)' }, { transform: 'none' }], { duration: 240, easing: 'ease-out' }); }); }
+  /* halving demo */
+  var h = document.getElementById('halve');
+  if (h) { var v = 1048576, k = 0, o = h.querySelector('strong'), s = h.querySelector('span'), b = h.querySelector('button'); b.addEventListener('click', function () { if (v === 1) { v = 1048576; k = 0; } else { v /= 2; k++; } o.textContent = v.toLocaleString('en-US'); s.textContent = v === 1 ? 'Found it, after ' + k + ' questions.' : k ? 'things left after ' + k + (k > 1 ? ' questions' : ' question') : 'things to choose from'; b.textContent = v === 1 ? 'Start again' : 'Ask a 50/50 question'; h.style.setProperty('--w', Math.max(1.5, 100 * (1 - k / 20)) + '%'); }); }
+  var c = document.getElementById('share'); if (c) c.addEventListener('click', function () { var u = location.href.split('#')[0]; if (navigator.share && matchMedia('(pointer: coarse)').matches) return navigator.share({ title: document.title, url: u }).catch(function () {}); navigator.clipboard.writeText(u).then(function () { c.textContent = 'Link copied'; }); });
+})();

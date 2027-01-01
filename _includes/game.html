@@ -1,0 +1,22 @@
+{%- assign m = include.mode | default: 'mind' -%}{%- assign d = include.deck | default: 'things' -%}
+<section class="stage" id="stage" data-mode="{{ m }}" data-deck="{{ d }}"{% if include.daily %} data-daily="1"{% endif %} data-img="{{ '/assets/img/' | relative_url }}" aria-label="{{ include.title }}">
+  <div class="s-top">
+    <h1>{{ include.title }}</h1>
+    {% if include.daily %}<p class="s-day" id="day">One secret a day</p>{% else %}<div class="modes" role="group" aria-label="Who guesses?"><button type="button" data-m="mind" aria-pressed="{% if m == 'mind' %}true{% else %}false{% endif %}">{% if d == 'people' %}Dial guesses me{% else %}Dial guesses{% endif %}</button><button type="button" data-m="guess" aria-pressed="{% if m == 'guess' %}true{% else %}false{% endif %}">I guess</button></div>{% endif %}
+  </div>
+  <ol class="bulbs" id="bulbs" aria-label="Questions used">{% for i in (1..20) %}<li></li>{% endfor %}</ol>
+  <div class="s-grid">
+    <div class="host"><img id="host" src="{{ '/assets/img/dial-ask.webp' | relative_url }}" alt="Dial, a friendly radio with big eyes" width="420" height="420" fetchpriority="high"></div>
+    <div class="talk">
+      <div class="say" id="say" aria-live="polite"><p class="s-small">{{ include.hint }}</p><p class="s-big">{{ include.line }}</p></div>
+      <div class="ans" id="ans"><button type="button" class="b-go">{{ include.go }}</button></div>
+      <div class="ask" id="ask" hidden>
+        <form id="askF"><label for="askI" class="sr">Type a question or a guess</label><input id="askI" type="text" autocomplete="off" placeholder="Type a question, or name the thing"><button type="submit">Ask</button></form>
+        <div class="groups" id="groups" role="group" aria-label="Kinds of questions"></div><div class="chips" id="chips"></div>
+      </div>
+      <div class="extra" id="extra"><button type="button" id="undo" hidden>Undo</button><button type="button" id="idea" hidden>Pick a good question for me</button><button type="button" id="again" hidden>Start over</button></div>
+    </div>
+    <div class="log"><h2 id="logT">Score card</h2><ol id="log"></ol><p id="left"></p></div>
+  </div>
+  <noscript><p>Please turn on JavaScript to play.</p></noscript>
+</section>

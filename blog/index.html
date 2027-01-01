@@ -1,0 +1,7 @@
+---
+layout: "default"
+title: "Guides"
+seo_title: "20 Questions Guides: Strategy, History and Game Ideas"
+description: "Short reads about the guessing game: better questions, the math behind it, old versions, the 2000s toy and how to play by text."
+---
+<div class="banner"><div class="in"><h1>Guides</h1><p>Play better, and learn where the game comes from.</p></div></div><div class="body" style="max-width:860px;width:min(100% - 2.4rem,860px)"><ul class="posts">{% for p in site.posts %}<li><img src="{{ p.image | replace: '.webp', '-s.webp' | relative_url }}" alt="" width="640" height="336"{% if forloop.index > 2 %} loading="lazy"{% endif %}><div><a href="{{ p.url | relative_url }}">{{ p.title }}</a><p>{{ p.description }}</p></div></li>{% endfor %}</ul></div>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {%- if page.seo_title -%}{%- assign meta_title = page.seo_title -%}
+  {%- elsif page.title -%}{%- assign meta_title = page.title | append: " | " | append: site.title -%}
+  {%- else -%}{%- assign meta_title = site.title -%}{%- endif -%}
+  {%- if page.description -%}{%- assign meta_desc = page.description -%}
+  {%- elsif page.excerpt -%}{%- assign meta_desc = page.excerpt | strip_html | strip_newlines | truncate: 155 -%}
+  {%- else -%}{%- assign meta_desc = site.description -%}{%- endif -%}
+  {%- if page.image and page.image != "" -%}{%- assign meta_img = page.image | absolute_url -%}
+  {%- else -%}{%- assign meta_img = "/assets/img/share.jpg" | absolute_url -%}{%- endif -%}
+  {%- assign meta_url = page.url | replace: "index.html", "" | absolute_url | replace: "http://", "https://" %}
+  <title>{{ meta_title | escape }}</title>
+  <meta name="description" content="{{ meta_desc | escape }}">
+  {% if page.noindex or page.needs_email and site.contact_email == '' %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ meta_url }}">{% endif %}
+  <meta name="theme-color" content="#0a7c77">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ meta_url }}">
+  <meta property="og:title" content="{{ meta_title | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:image" content="{{ meta_img }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }} Blog" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/bowlby.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {% if page.game %}<link rel="stylesheet" href="{{ '/assets/css/game.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
+  {% if page.game %}
+  <script type="application/ld+json">
+  [{% if page.url == "/" or page.url == "/index.html" %}{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }}
+  },{% endif %}{
+    "@context": "https://schema.org",
+    "@type": ["VideoGame", "WebApplication"],
+    "name": {{ page.title | jsonify }},
+    "url": {{ meta_url | jsonify }},
+    "image": {{ meta_img | jsonify }},
+    "description": {{ meta_desc | jsonify }},
+    "genre": ["Guessing Game", "Trivia"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }]
+  </script>
+  {% elsif page.layout == "post" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ meta_desc | jsonify }},
+    "image": {{ meta_img | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+    "mainEntityOfPage": {{ meta_url | jsonify }},
+    "author": { "@type": {% if page.author %}"Person"{% else %}"Organization"{% endif %}, "name": {{ page.author | default: site.title | jsonify }} },
+    "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }} }
+  }
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  {% capture items %}<li><a href="{{ '/' | relative_url }}"{% if page.url == "/" or page.url == "/index.html" %} aria-current="page"{% endif %}>Play</a></li><li><a href="{{ '/daily-20-questions/' | relative_url }}"{% if page.url == "/daily-20-questions/" %} aria-current="page"{% endif %}>Daily</a></li><li><a href="{{ '/20-questions-mind-reader/' | relative_url }}"{% if page.url == "/20-questions-mind-reader/" %} aria-current="page"{% endif %}>Mind reader</a></li><li><a href="{{ '/20-questions-who-am-i/' | relative_url }}"{% if page.url == "/20-questions-who-am-i/" %} aria-current="page"{% endif %}>Who am I?</a></li><li><a href="{{ '/question-cards/' | relative_url }}"{% if page.url == "/question-cards/" %} aria-current="page"{% endif %}>Question cards</a></li><li><a href="{{ '/how-to-play-20-questions/' | relative_url }}"{% if page.url == "/how-to-play-20-questions/" %} aria-current="page"{% endif %}>Rules</a></li><li><a href="{{ '/blog/' | relative_url }}"{% if page.url == "/blog/" or page.layout == "post" %} aria-current="page"{% endif %}>Guides</a></li>{% endcapture %}
+  <header class="head"><div class="in"><a class="brand" href="{{ '/' | relative_url }}"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M31 12 38 3" stroke="#0c2f33" stroke-width="2.500" stroke-linecap="round"/><circle cx="38.500" cy="3.500" r="3" fill="#ffd23e" stroke="#0c2f33" stroke-width="1.500"/><rect x="2" y="11" width="44" height="33" rx="11" fill="#ff5a36"/><rect x="6" y="15" width="36" height="25" rx="7" fill="#ffd23e"/><circle cx="16" cy="24" r="6.500" fill="#fff"/><circle cx="32" cy="24" r="6.500" fill="#fff"/><circle cx="17" cy="24.500" r="3.200" fill="#0c2f33"/><circle cx="33" cy="24.500" r="3.200" fill="#0c2f33"/><path d="M18 34c3.500 3.500 8.500 3.500 12 0" stroke="#0c2f33" stroke-width="2.600" stroke-linecap="round" fill="none"/></svg>{{ site.title }}</a><nav aria-label="Main"><ul>{{ items }}</ul></nav><details><summary>Menu</summary><ul>{{ items }}</ul></details></div></header>
+  <main id="main">{{ content }}</main>
+  <section class="more" aria-labelledby="moreT"><div class="in"><h2 id="moreT">Play something else</h2><ul>{% unless page.url == "/" %}<li><a href="{{ '/' | relative_url }}">Play 20 Questions</a></li>{% endunless %}{% unless page.url == "/daily-20-questions/" %}<li><a href="{{ '/daily-20-questions/' | relative_url }}">Daily round</a></li>{% endunless %}{% unless page.url == "/20-questions-mind-reader/" %}<li><a href="{{ '/20-questions-mind-reader/' | relative_url }}">Mind reader</a></li>{% endunless %}{% unless page.url == "/20-questions-who-am-i/" %}<li><a href="{{ '/20-questions-who-am-i/' | relative_url }}">Who am I?</a></li>{% endunless %}{% unless page.url == "/20-questions-for-kids/" %}<li><a href="{{ '/20-questions-for-kids/' | relative_url }}">For kids</a></li>{% endunless %}{% unless page.url == "/20-questions-for-friends/" %}<li><a href="{{ '/20-questions-for-friends/' | relative_url }}">For friends</a></li>{% endunless %}{% unless page.url == "/20-questions-for-couples/" %}<li><a href="{{ '/20-questions-for-couples/' | relative_url }}">For couples</a></li>{% endunless %}{% unless page.url == "/funny-20-questions/" %}<li><a href="{{ '/funny-20-questions/' | relative_url }}">Funny questions</a></li>{% endunless %}{% unless page.url == "/20-questions-for-adults/" %}<li><a href="{{ '/20-questions-for-adults/' | relative_url }}">For adults</a></li>{% endunless %}{% unless page.url == "/questions-to-get-to-know-someone/" %}<li><a href="{{ '/questions-to-get-to-know-someone/' | relative_url }}">Get to know someone</a></li>{% endunless %}{% unless page.url == "/21-questions-game/" %}<li><a href="{{ '/21-questions-game/' | relative_url }}">21 Questions</a></li>{% endunless %}{% unless page.url == "/20-questions-with-answers/" %}<li><a href="{{ '/20-questions-with-answers/' | relative_url }}">Sample rounds and ideas</a></li>{% endunless %}</ul></div></section>
+  <footer class="foot"><ul><li><a href="{{ '/about/' | relative_url }}">About</a></li>{% if site.contact_email != '' %}<li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>{% endif %}<li><a href="{{ '/accessibility/' | relative_url }}">Accessibility</a></li><li><a href="{{ '/privacy-policy/' | relative_url }}">Privacy</a></li><li><a href="{{ '/cookie-policy/' | relative_url }}">Cookies</a></li><li><a href="{{ '/terms/' | relative_url }}">Terms</a></li><li><a href="{{ '/disclaimer/' | relative_url }}">Disclaimer</a></li></ul><p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}. A traditional game, free for everyone.</p></footer>
+  {% if page.game %}<script src="{{ '/assets/js/mind.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% if page.url contains 'who-am-i' %}<script src="{{ '/assets/js/people.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% else %}<script src="{{ '/assets/js/things.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}<script src="{{ '/assets/js/game.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  <script src="{{ '/assets/js/page.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

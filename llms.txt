@@ -1,0 +1,28 @@
+---
+layout: null
+sitemap: false
+---
+# {{ site.title }}
+
+> Free 20 Questions game in the browser: a mind reader that guesses your thing, a guess-the-secret mode, a daily round, Who Am I with historical people, and question cards.
+
+## Play
+- [20 Questions game]({{ '/' | absolute_url }})
+- [Daily 20 Questions]({{ '/daily-20-questions/' | absolute_url }})
+- [Mind reader]({{ '/20-questions-mind-reader/' | absolute_url }})
+- [Who Am I]({{ '/20-questions-who-am-i/' | absolute_url }})
+- [20 Questions for kids]({{ '/20-questions-for-kids/' | absolute_url }})
+
+## Questions to ask
+- [20 Questions for Friends]({{ '/20-questions-for-friends/' | absolute_url }})
+- [20 Questions for Couples]({{ '/20-questions-for-couples/' | absolute_url }})
+- [Funny 20 Questions]({{ '/funny-20-questions/' | absolute_url }})
+- [20 Questions for Adults]({{ '/20-questions-for-adults/' | absolute_url }})
+- [Questions to Get to Know Someone]({{ '/questions-to-get-to-know-someone/' | absolute_url }})
+- [21 Questions Game]({{ '/21-questions-game/' | absolute_url }})
+
+## Learn
+- [How to play]({{ '/how-to-play-20-questions/' | absolute_url }})
+- [Sample rounds and ideas]({{ '/20-questions-with-answers/' | absolute_url }})
+{% for p in site.posts %}- [{{ p.title }}]({{ p.url | absolute_url }}): {{ p.description }}
+{% endfor %}

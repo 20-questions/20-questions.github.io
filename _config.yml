@@ -1,0 +1,22 @@
+# ---------- Website settings ----------
+title: "20 Questions"
+description: "Play 20 Questions online with Dial the radio: a mind reader, a daily secret and question cards."
+url: "https://20-questions.github.io"
+
+# Write your email between the quotes. The Contact page then appears in the footer.
+contact_email: ""
+
+# ---------- Leave everything below as it is ----------
+lang: en
+timezone: Asia/Karachi
+future: true
+permalink: /blog/:title/
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post" }
+exclude:
+  - README.md

@@ -1,0 +1,23 @@
+---
+layout: "default"
+title: "20 Questions Mind Reader"
+seo_title: "20 Questions Mind Reader Game: Can It Guess Yours?"
+description: "Think of anything around you and answer a few questions. See how the mind reader works, what it knows, and how you can beat it."
+game: true
+permalink: "/20-questions-mind-reader/"
+---
+{% include game.html title="20 Questions Mind Reader" mode="mind" hint="Think of an animal, a food or an everyday thing." line="Ready to be read?" go="Read my mind" %}
+<div class="body">
+<p class="lead">It feels like magic, but it is math. Here is how Dial finds your thing, and what you can do to win.</p>
+<h2>How the mind reader works</h2>
+<ol><li><strong>A book of facts.</strong> Dial has 603 things in its book and 163 questions. For each pair it knows yes, no or sometimes.</li><li><strong>A score for everything.</strong> Every answer you give moves some things up and others down. Nothing is thrown out after one answer, so a small mistake doesn't ruin the round.</li><li><strong>The best next question.</strong> Dial looks for the question that splits the top candidates most evenly.</li><li><strong>A guess at the right moment.</strong> When one thing is far ahead, Dial says it.</li></ol>
+<p>Everything runs in your browser. Your answers are not sent anywhere.</p>
+<h2>How good is it?</h2>
+<figure class="pic"><img src="{{ '/assets/img/guide/halving-s.webp' | relative_url }}" alt="Rows of yellow balls that get shorter, with one red ball at the end" width="640" height="336" loading="lazy"><figcaption>Each answer shrinks the list, until one is left.</figcaption></figure>
+<p>We let a computer play thousands of test rounds. With perfect answers, Dial found all 603 things, and it needed about 12 or 13 questions. When we made 8 in 100 answers wrong on purpose, it still found about 95%. Real people see things in their own way, so expect it to miss more often with you.</p>
+<h2>How to beat Dial</h2>
+<ul><li><strong>Think of something rare.</strong> Dial knows a fox, but not a fennec.</li><li><strong>Choose things between two groups.</strong> A robot toy, a plastic plant or a chocolate coin is hard to place.</li><li><strong>Stay honest.</strong> Winning with a wrong answer doesn't count. Dial will ask you what it was.</li></ul>
+<p>When you win, teach Dial your thing. It remembers it on your device. For people instead of things, try <a href="{{ '/20-questions-who-am-i/' | relative_url }}">Who Am I</a>.</p>
+<h2>Questions about the mind reader</h2><div class="faq wide"><div><h3>Is this an AI?</h3><p>Not a chatbot. It is a small program that compares your answers with a book of facts and works with probability.</p></div><div><h3>Does it learn from me?</h3><p>Only on your device. If you teach it a new thing, it keeps that in your browser.</p></div><div><h3>Can it guess people?</h3><p>Not on this page. Our Who Am I game knows 91 famous people from history.</p></div></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this an AI?", "acceptedAnswer": {"@type": "Answer", "text": "Not a chatbot. It is a small program that compares your answers with a book of facts and works with probability."}}, {"@type": "Question", "name": "Does it learn from me?", "acceptedAnswer": {"@type": "Answer", "text": "Only on your device. If you teach it a new thing, it keeps that in your browser."}}, {"@type": "Question", "name": "Can it guess people?", "acceptedAnswer": {"@type": "Answer", "text": "Not on this page. Our Who Am I game knows 91 famous people from history."}}]}</script>
+</div>
